@@ -2,7 +2,7 @@ import { useLanguage } from "../context/LanguageContext";
 import React, { useState, useEffect } from 'react';
 import { Calendar, User, ArrowRight, Clock } from 'lucide-react';
 import useBlogs from '../hooks/useBlogs';
-import api from '../api/axios';
+import api, { IMAGE_BASE_URL } from '../api/axios';
 
 const Blog = () => {
   const { language } = useLanguage();
@@ -107,7 +107,7 @@ const Blog = () => {
                       </div>
                     )}
                     <img
-                      src={post.image_url ? (post.image_url.startsWith('http') ? post.image_url : `http://localhost:5000${post.image_url}`) : '/images/mock ups paper.png'}
+                      src={post.image_url ? (post.image_url.startsWith('http') ? post.image_url : `${IMAGE_BASE_URL}${post.image_url}`) : '/images/mock ups paper.png'}
                       alt={post[`title_${language}`] || post.title_en}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

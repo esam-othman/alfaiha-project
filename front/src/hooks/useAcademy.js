@@ -10,7 +10,8 @@ export const useAcademy = () => {
   useEffect(() => {
     const fetchAcademyData = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/content/academy-page'); // Adjust URL if needed
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        const response = await fetch(`${API_URL}/api/content/academy-page`);
         if (!response.ok) {
           throw new Error('Failed to fetch academy data');
         }

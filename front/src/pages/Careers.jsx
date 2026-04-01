@@ -4,7 +4,7 @@ import axios from 'axios';
 import useJobs from '../hooks/useJobs';
 import { useLanguage } from "../context/LanguageContext";
 
-const API = 'http://localhost:5000/api';
+const API = `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api`;
 
 const TYPE_COLORS = {
   'Full Time':  'bg-green-50 text-green-700 border-green-200',

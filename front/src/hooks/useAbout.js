@@ -10,7 +10,7 @@ const useAbout = () => {
         const fetchAbout = async () => {
             try {
                 // Determine API URL based on environment
-                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
                 
                 // Fetch About Page CMS Data
                 const response = await axios.get(`${API_URL}/api/content/about-page`);

@@ -2,7 +2,7 @@ import { useLanguage } from "../context/LanguageContext";
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, ArrowLeft, User, Clock, Share2 } from 'lucide-react';
-import api from '../api/axios';
+import api, { IMAGE_BASE_URL } from '../api/axios';
 
 const BlogDetail = () => {
   const { language } = useLanguage();
@@ -80,7 +80,7 @@ const BlogDetail = () => {
           {/* Featured Image */}
           {post.image_url && (
             <div className="rounded-2xl overflow-hidden mb-10 shadow-xl">
-              <img src={post.image_url.startsWith('http') ? post.image_url : `http://localhost:5000${post.image_url}`} alt={post[`title_${language}`] || post.title_en} className="w-full h-64 md:h-96 object-cover" />
+              <img src={post.image_url.startsWith('http') ? post.image_url : `${IMAGE_BASE_URL}${post.image_url}`} alt={post[`title_${language}`] || post.title_en} className="w-full h-64 md:h-96 object-cover" />
             </div>
           )}
 

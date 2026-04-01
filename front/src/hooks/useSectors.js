@@ -11,7 +11,7 @@ const useSectors = () => {
         const fetchSectors = async () => {
             try {
                 // Determine API URL based on environment
-                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
                 
                 const response = await axios.get(`${API_URL}/api/content/sectors-page`);
                 

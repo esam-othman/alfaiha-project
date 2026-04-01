@@ -1,13 +1,15 @@
 import axios from 'axios';
 
+const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api', // Adjust if backend port changes
+  baseURL: `${BACKEND_URL}/api`,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-export const IMAGE_BASE_URL = 'http://localhost:5000'; // Base URL for static assets
+export const IMAGE_BASE_URL = BACKEND_URL; // Base URL for static assets
 
 // Add a request interceptor to include the token if it exists
 api.interceptors.request.use(

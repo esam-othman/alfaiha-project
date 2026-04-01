@@ -2,7 +2,7 @@ import { useLanguage } from "../context/LanguageContext";
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, AlertCircle, FileText, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
-import api from '../api/axios'; // Import API client
+import api, { IMAGE_BASE_URL } from '../api/axios'; // Import API client
 import ServiceRequestModal from '../Component/ServiceRequestModal';
 
 // --- COMPONENTS ---
@@ -112,7 +112,7 @@ const ProductDetails = () => {
                   description_en: data[`description_${language}`] || data.description_en,
                   description_ar: data.description_ar,
                   description_fr: data.description_fr,
-                  image: data.image_url ? `http://localhost:5000${data.image_url}` : '/images/product1.png', 
+                  image: data.image_url ? `${IMAGE_BASE_URL}${data.image_url}` : '/images/product1.png', 
                   datasheet_url: data.datasheet_url,
                   msds_url: data.msds_url,
                   
@@ -330,13 +330,13 @@ const ProductDetails = () => {
 
                 <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col gap-4">
                   {/* Download TDS Button */}
-                  <a href={product.datasheet_url ? `http://localhost:5000${product.datasheet_url}` : "#"} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-black hover:bg-[#ee2039] text-[#ee2039] hover:text-white py-4 rounded-xl font-bold transition-all duration-300 shadow-lg shadow-slate-900/10">
+                  <a href={product.datasheet_url ? `${IMAGE_BASE_URL}${product.datasheet_url}` : "#"} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-black hover:bg-[#ee2039] text-[#ee2039] hover:text-white py-4 rounded-xl font-bold transition-all duration-300 shadow-lg shadow-slate-900/10">
                     <FileText size={18} />
                     {currentLang === 'ar' ? 'تحميل البيانات الفنية' : currentLang === 'fr' ? 'Télécharger la fiche technique' : 'Download TDS'}
                   </a>
 
                   {/* Download MSDS Button */}
-                  <a href={product.msds_url ? `http://localhost:5000${product.msds_url}` : "#"} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-black hover:bg-[#ee2039] text-[#ee2039] hover:text-white py-4 rounded-xl font-bold transition-all duration-300 shadow-lg shadow-slate-900/10">
+                  <a href={product.msds_url ? `${IMAGE_BASE_URL}${product.msds_url}` : "#"} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-black hover:bg-[#ee2039] text-[#ee2039] hover:text-white py-4 rounded-xl font-bold transition-all duration-300 shadow-lg shadow-slate-900/10">
                     <FileText size={18} />
                     {currentLang === 'ar' ? 'تحميل بيانات السلامة' : currentLang === 'fr' ? 'Télécharger FDS' : 'Download MSDS'}
                   </a>
